@@ -41,6 +41,8 @@ const defaults=missingDefaultDays(['2026-10-05','2026-10-06'],'2026-10-05','2026
 assert.deepEqual(defaults.map(d=>d.date),['2026-10-07','2026-10-08','2026-10-09']);
 assert.equal(defaults[0].turns[0].start,'16:30');assert.equal(defaults[0].automatic,true);
 assert.equal(untouchedDefault(defaults[0]),true);
+assert.deepEqual(defaultDay('2026-12-09').turns.map(t=>[t.start,t.end]),[['16:30','18:30']]);
+assert.deepEqual(defaultDay('2026-12-16').turns.map(t=>[t.start,t.end]),[['16:45','18:45']]);
 const edited=structuredClone(defaults[0]);edited.automatic=false;assert.equal(untouchedDefault(edited),false);
 const reply=structuredClone(defaults[0]);reply.turns[0].confirmation='no';assert.equal(untouchedDefault(reply),false);
 const paid=structuredClone(defaults[0]);paid.paid=5;assert.equal(untouchedDefault(paid),false);
